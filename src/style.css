@@ -1,0 +1,68 @@
+:root {
+    color-scheme: dark;
+    --page: #050912;
+    --paper: #fcf3df;
+    background: var(--page);
+    color: var(--paper);
+    font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+}
+
+main {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: end;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--hero-background, transparent);
+}
+
+.sky-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: clamp(20rem, max(58vh, 35vw), 40rem);
+    height: clamp(20rem, max(58svh, 35vw), 40rem);
+}
+
+.hero-art {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    pointer-events: none;
+}
+
+@media (max-width: 680px) {
+    .hero {
+        height: clamp(15rem, 52svh, 25rem);
+    }
+
+    .hero-art {
+        height: min(76vw, 45svh);
+        object-fit: cover;
+        object-position: 37% bottom;
+    }
+}
